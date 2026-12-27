@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Buongiorno, Alessandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #729987;
+      --green-soft: #edf2ef;
+      --ink: #292929;
+      --muted: #777777;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--paper); }
+    body {
+      color: var(--ink);
+      font-family: "Montserrat", Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .widget {
+      width: min(100%, 520px);
+      min-height: 300px;
+      padding: 22px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .greeting {
+      margin: 0 0 16px;
+      color: var(--green);
+      font: italic 600 clamp(24px, 5vw, 31px)/1.1 "Cormorant Garamond", Georgia, serif;
+    }
+    .clock {
+      margin: 0;
+      color: var(--ink);
+      font: 600 clamp(54px, 12vw, 76px)/0.98 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .date {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .rule {
+      width: 44px;
+      height: 2px;
+      background: #9ab6a9;
+      margin: 13px 0 18px;
+    }
+    .quote {
+      max-width: 440px;
+      margin: 0 0 20px;
+      color: #638c79;
+      font: italic 600 clamp(17px, 3.8vw, 21px)/1.35 "Cormorant Garamond", Georgia, serif;
+    }
+    .intention {
+      width: min(100%, 420px);
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 11px 16px;
+      text-align: left;
+    }
+    .intention-label {
+      flex: 0 0 auto;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    .intention-text {
+      color: #666;
+      font: 400 15px/1.35 "Montserrat", Arial, sans-serif;
+    }
+    .corner {
+      position: absolute;
+      right: 6px;
+      bottom: 3px;
+      width: 19px;
+      height: 25px;
+      border-right: 4px solid #666;
+      border-bottom: 4px solid #666;
+      border-radius: 0 0 2px 0;
+      opacity: .8;
+    }
+    @media (max-width: 380px) {
+      .widget { padding-inline: 8px; }
+      .date { letter-spacing: 2.5px; font-size: 10px; }
+      .intention { gap: 9px; padding-inline: 11px; }
+      .intention-text { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="widget" aria-label="Widget buongiorno">
+    <p class="greeting" id="greeting"></p>
+    <h1 class="clock" id="clock" aria-live="off">--:--</h1>
+    <p class="date" id="date"></p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="quote" id="quote"></p>
+    <div class="intention">
+      <span class="intention-label">OGGI</span>
+      <span class="intention-text" id="intention"></span>
+    </div>
+    <span class="corner" aria-hidden="true"></span>
+  </main>
+
+  <script>
+    /*
+      PERSONALIZZA QUI IL WIDGET:
+      - greeting: saluto in alto
+      - quote: la tua frase preferita
+      - intention: testo nella fascia verde chiaro
+    */
+    const CONFIG = {
+      greeting: "Buongiorno, Alessandra",
+      quote: "Fai del tuo meglio, non essere perfetta",
+      intention: "Una cosa che renderebbe bella questa giornata..."
+    };
+
+    document.getElementById("greeting").textContent = CONFIG.greeting;
+    document.getElementById("quote").textContent = "“" + CONFIG.quote + "”";
+    document.getElementById("intention").textContent = CONFIG.intention;
+
+    function updateDateTime() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        new Intl.DateTimeFormat("it-IT", {
+          hour: "2-digit", minute: "2-digit", hour12: false
+        }).format(now);
+      document.getElementById("date").textContent =
+        new Intl.DateTimeFormat("it-IT", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+</body>
+</html>
