@@ -118,11 +118,6 @@
     <p class="date" id="date"></p>
     <div class="rule" aria-hidden="true"></div>
     <p class="quote" id="quote"></p>
-    <div class="intention">
-      <span class="intention-label">OGGI</span>
-      <span class="intention-text" id="intention"></span>
-    </div>
-    <span class="corner" aria-hidden="true"></span>
   </main>
 
   <script>
@@ -130,17 +125,14 @@
       PERSONALIZZA QUI IL WIDGET:
       - greeting: saluto in alto
       - quote: la tua frase preferita
-      - intention: testo nella fascia verde chiaro
     */
     const CONFIG = {
-      greeting: "Buongiorno, Alessandra",
+      greeting: "Buongiorno, Ale!",
       quote: "Fai del tuo meglio, non essere perfetta",
-      intention: "Una cosa che renderebbe bella questa giornata..."
     };
 
     document.getElementById("greeting").textContent = CONFIG.greeting;
     document.getElementById("quote").textContent = "“" + CONFIG.quote + "”";
-    document.getElementById("intention").textContent = CONFIG.intention;
 
     function updateDateTime() {
       const now = new Date();
